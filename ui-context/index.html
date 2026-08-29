@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omwardhan Mishra | Portfolio Site Coming Soon</title>
+  <meta name="description" content="Omwardhan Mishra — Developer Portfolio coming soon." />
+
+  <!-- Favicon: Letter O -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311100f'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%23252422' stroke='%23eb5e28' stroke-width='1.5' stroke-opacity='0.4'/%3E%3Ctext x='50%25' y='54%25' font-family='system-ui, sans-serif' font-weight='900' font-size='34' fill='%23fffcf2' text-anchor='middle' dominant-baseline='middle'%3EO%3C/text%3E%3Ccircle cx='45' cy='20' r='3.5' fill='%23eb5e28'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --canvas: #11100f;
+      --surface: #1e1d1a;
+      --surface-elevated: #2c2a26;
+      --accent: #eb5e28;
+      --accent-glow: rgba(235, 94, 40, 0.14);
+      --accent-glow-strong: rgba(235, 94, 40, 0.25);
+      --ink: #fffcf2;
+      --body: #a8a29e;
+      --muted: #918b83;
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --font-display: 'Space Grotesk', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-display);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Screen Tremor on Explosion */
+    body.screen-quake {
+      animation: quake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes quake {
+      10%, 90% { transform: translate3d(-3px, 1px, 0); }
+      20%, 80% { transform: translate3d(4px, -2px, 0); }
+      30%, 50%, 70% { transform: translate3d(-5px, 4px, 0); }
+      40%, 60% { transform: translate3d(5px, -4px, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* Ambient background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft darkroom vignette */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 20%, rgba(0, 0, 0, 0.8) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Retro-tech Particle, Debris & Reticle Canvas */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Tactile Chassis Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      box-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 24px 50px rgba(0, 0, 0, 0.75),
+        0 4px 10px rgba(0, 0, 0, 0.5);
+      padding: 38px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 16px;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.18s ease, border-color 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+    }
+
+    .card.bounce {
+      transform: scale(0.98) translateY(2px);
+      box-shadow: 
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+        0 10px 24px rgba(0, 0, 0, 0.85),
+        0 0 32px rgba(235, 94, 40, 0.25);
+      border-color: rgba(235, 94, 40, 0.45);
+    }
+
+    /* Card Detonation Effect */
+    .card.detonated {
+      transform: scale(1.08) translateY(-18px);
+      opacity: 0;
+      filter: blur(12px);
+      pointer-events: none;
+    }
+
+    /* Card CRT Beam Reassembling Animation */
+    .card.reassembling {
+      animation: crtReassemble 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes crtReassemble {
+      0% {
+        transform: scaleX(0.04) scaleY(0.006);
+        opacity: 0;
+        filter: brightness(3) blur(6px);
+        box-shadow: 0 0 60px var(--accent);
+      }
+      20% {
+        transform: scaleX(0.9) scaleY(0.008);
+        opacity: 0.9;
+        filter: brightness(2.5) blur(3px);
+        box-shadow: 0 0 45px var(--accent);
+      }
+      48% {
+        transform: scaleX(1.02) scaleY(0.08);
+        opacity: 0.95;
+        filter: brightness(2) blur(1.5px);
+      }
+      72% {
+        transform: scaleX(1.02) scaleY(1.04);
+        opacity: 1;
+        filter: brightness(1.2) blur(0);
+      }
+      88% {
+        transform: scaleX(0.995) scaleY(0.995);
+        opacity: 1;
+        filter: brightness(1.05) blur(0);
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: brightness(1) blur(0);
+      }
+    }
+
+    /* Laser scanline sweep */
+    .scanline {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #eb5e28, #fffcf2, #eb5e28, transparent);
+      box-shadow: 0 0 12px #eb5e28;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .card.scanning .scanline {
+      animation: scanAnim 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes scanAnim {
+      0% { top: -10%; opacity: 1; }
+      100% { top: 110%; opacity: 0; }
+    }
+
+    /* Headline */
+    .title-wrap {
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .title {
+      font-size: clamp(36px, 9vw, 46px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      font-family: var(--font-display);
+      word-break: normal;
+      width: 100%;
+    }
+
+    .title.revealed {
+      font-size: clamp(23px, 6.2vw, 32px);
+      line-height: 1.18;
+    }
+
+    .name-word {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .title .accent-dot {
+      color: var(--accent);
+    }
+
+    /* Character roll animation */
+    .char-slot {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* Subtext with Attached Blinking Underline Cursor */
+    .subtitle-wrap {
+      width: 100%;
+      min-height: 42px;
+    }
+
+    .subtitle {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--body);
+      font-weight: 400;
+      display: block;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    #sub-text {
+      display: inline;
+    }
+
+    .cursor {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      margin-left: 1px;
+      vertical-align: baseline;
+      animation: blinkCursor 1s infinite steps(1);
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Tactile Mechanical Button */
+    .tactile-btn {
+      width: 100%;
+      background: linear-gradient(180deg, #f06a35 0%, #eb5e28 100%);
+      color: #fffcf2;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 4px 0 #9c3008,
+        0 6px 14px rgba(0, 0, 0, 0.4),
+        0 2px 8px var(--accent-glow);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      outline: none;
+      position: relative;
+      margin-top: 6px;
+    }
+
+    .tactile-btn:hover {
+      background: linear-gradient(180deg, #ff7a45 0%, #f06830 100%);
+      box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 4px 0 #9c3008,
+        0 8px 18px rgba(0, 0, 0, 0.5),
+        0 3px 10px var(--accent-glow-strong);
+    }
+
+    .tactile-btn:active,
+    .tactile-btn.pressed {
+      transform: translateY(3px);
+      box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 1px 0 #9c3008,
+        0 3px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Rebuild / Reassemble Hardware Chip */
+    .rebuild-chip {
+      position: fixed;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px) scale(0.94);
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 22px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85), 0 0 16px rgba(235, 94, 40, 0.15);
+      outline: none;
+    }
+
+    .rebuild-chip:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.9), 0 0 24px rgba(235, 94, 40, 0.35);
+    }
+
+    .rebuild-chip.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .rebuild-chip.loading {
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 28px rgba(235, 94, 40, 0.4);
+    }
+
+    /* Responsive Mobile Adjustments */
+    @media (max-width: 480px) {
+      body {
+        padding: 16px;
+      }
+      .card {
+        padding: 30px 22px 24px;
+        gap: 14px;
+        border-radius: 16px;
+      }
+      .subtitle {
+        font-size: 12.5px;
+        line-height: 1.5;
+      }
+      .tactile-btn {
+        padding: 14px 18px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+      .rebuild-chip {
+        font-size: 11px;
+        padding: 12px 18px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Particle, Debris and Reticle Canvas -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Clean Tactile Card -->
+  <main class="card" id="card">
+    <div class="scanline"></div>
+
+    <!-- Main Headline -->
+    <div class="title-wrap" id="title-wrap">
+      <h1 class="title" id="main-title">
+        Hello<span class="accent-dot">.</span>
+      </h1>
+    </div>
+
+    <!-- Subtext with Blinking Underline Cursor -->
+    <div class="subtitle-wrap">
+      <p class="subtitle" id="subtitle"><span id="sub-text"></span><span class="cursor">_</span></p>
+    </div>
+
+    <!-- Tactile Trigger Button -->
+    <button id="coming-soon-btn" class="tactile-btn" title="Coming Soon">
+      <span id="btn-label">Coming Soon</span>
+    </button>
+  </main>
+
+  <!-- Reassemble chip after explosion -->
+  <button id="rebuild-btn" class="rebuild-chip">
+    [ REASSEMBLE ]
+  </button>
+
+  <script>
+    /* Synthesized Audio Engine */
+    class AudioEngine {
+      constructor() {
+        this.ctx = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) this.ctx = new AudioContext();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+      playThock() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(280, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(40, this.ctx.currentTime + 0.08);
+
+          gain.gain.setValueAtTime(0.35, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.08);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.08);
+        } catch (e) {}
+      }
+      playExplosion() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+
+          // 1. Sharp Impact Snap
+          const snapOsc = this.ctx.createOscillator();
+          const snapGain = this.ctx.createGain();
+          snapOsc.type = 'sine';
+          snapOsc.frequency.setValueAtTime(340, now);
+          snapOsc.frequency.exponentialRampToValueAtTime(60, now + 0.06);
+
+          snapGain.gain.setValueAtTime(0.85, now);
+          snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+
+          snapOsc.connect(snapGain);
+          snapGain.connect(this.ctx.destination);
+          snapOsc.start(now);
+          snapOsc.stop(now + 0.06);
+
+          // 2. Deep Sub-Bass Punch (Clean Sine Wave)
+          const subOsc = this.ctx.createOscillator();
+          const subGain = this.ctx.createGain();
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(120, now);
+          subOsc.frequency.exponentialRampToValueAtTime(32, now + 0.85);
+
+          subGain.gain.setValueAtTime(0.95, now);
+          subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+
+          subOsc.connect(subGain);
+          subGain.connect(this.ctx.destination);
+          subOsc.start(now);
+          subOsc.stop(now + 0.85);
+
+          // 3. Acoustic Lowpass Noise Blast
+          const bufferSize = Math.floor(this.ctx.sampleRate * 1.1);
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (this.ctx.sampleRate * 0.3));
+          }
+
+          const noiseSrc = this.ctx.createBufferSource();
+          noiseSrc.buffer = noiseBuffer;
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1400, now);
+          filter.frequency.exponentialRampToValueAtTime(60, now + 0.95);
+          filter.Q.setValueAtTime(1.5, now);
+
+          const noiseGain = this.ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.85, now);
+          noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+
+          noiseSrc.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(this.ctx.destination);
+
+          noiseSrc.start(now);
+          noiseSrc.stop(now + 1.1);
+        } catch (e) {}
+      }
+      playReassemble() {
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'triangle';
+
+          osc1.frequency.setValueAtTime(180, now);
+          osc1.frequency.exponentialRampToValueAtTime(560, now + 0.85);
+
+          osc2.frequency.setValueAtTime(270, now);
+          osc2.frequency.exponentialRampToValueAtTime(840, now + 0.85);
+
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.2, now + 0.5);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.9);
+          osc2.stop(now + 0.9);
+        } catch (e) {}
+      }
+    }
+
+    const audio = new AudioEngine();
+
+    /* Retro-Tech Canvas Particles, Debris & Reticles */
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let debrisList = [];
+    let shockwaves = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Retro-Tech Particle: Pixel squares, technical crosshairs & matrix glyphs
+    class RetroParticle {
+      constructor(x, y, isMega = false) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = isMega ? (Math.random() * 14 + 3) : (Math.random() * 7 + 2);
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - (isMega ? 2.5 : 1.2);
+        this.alpha = 1;
+        this.decay = isMega ? (Math.random() * 0.018 + 0.009) : (Math.random() * 0.026 + 0.016);
+        this.rotation = Math.random() * Math.PI * 2;
+        this.vRot = (Math.random() - 0.5) * 0.2;
+
+        const types = isMega ? ['pixel', 'pixel', 'glyph', 'line'] : ['pixel', 'line'];
+        this.type = types[Math.floor(Math.random() * types.length)];
+
+        const palette = ['#eb5e28', '#f06a35', '#fffcf2', '#a8a29e', '#736e68'];
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+
+        this.size = isMega ? (Math.random() * 4 + 2) : (Math.random() * 2.5 + 1.5);
+        const glyphs = ['0', '1', '+', '×', '::', '■', '_', '<', '>', '/'];
+        this.glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.14;
+        this.rotation += this.vRot;
+        this.alpha -= this.decay;
+      }
+      draw(c) {
+        if (this.alpha <= 0) return;
+        c.save();
+        c.globalAlpha = Math.max(0, this.alpha);
+        c.fillStyle = this.color;
+        c.strokeStyle = this.color;
+
+        if (this.type === 'pixel') {
+          c.fillRect(this.x - this.size / 2, this.y - this.size / 2, this.size, this.size);
+        } else if (this.type === 'line') {
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(this.x, this.y);
+          c.lineTo(this.x - this.vx * 1.5, this.y - this.vy * 1.5);
+          c.stroke();
+        } else if (this.type === 'glyph') {
+          c.font = '10px "JetBrains Mono", monospace';
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.translate(this.x, this.y);
+          c.rotate(this.rotation);
+          c.fillText(this.glyph, 0, 0);
+        }
+        c.restore();
+      }
+    }
+
+    // Hardware Chassis & Keycap Fragment Debris
+    class RetroDebris {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 12 + 4;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - (Math.random() * 5 + 2);
+        this.w = Math.random() * 24 + 10;
+        this.h = Math.random() * 16 + 8;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.vRot = (Math.random() - 0.5) * 0.2;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.012 + 0.007;
+
+        const colors = ['#1e1d1a', '#2c2a26', '#171614', '#252422'];
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.hasAccentEdge = Math.random() > 0.6;
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.24;
+        this.rotation += this.vRot;
+        this.alpha -= this.decay;
+      }
+      draw(c) {
+        if (this.alpha <= 0) return;
+        c.save();
+        c.globalAlpha = Math.max(0, this.alpha);
+        c.translate(this.x, this.y);
+        c.rotate(this.rotation);
+
+        c.fillStyle = this.color;
+        c.strokeStyle = this.hasAccentEdge ? 'rgba(235, 94, 40, 0.7)' : 'rgba(255, 255, 255, 0.12)';
+        c.lineWidth = 1;
+        c.fillRect(-this.w / 2, -this.h / 2, this.w, this.h);
+        c.strokeRect(-this.w / 2, -this.h / 2, this.w, this.h);
+
+        c.fillStyle = this.hasAccentEdge ? '#eb5e28' : 'rgba(255, 255, 255, 0.25)';
+        c.fillRect(-this.w / 2 + 2, -this.h / 2 + 2, 2, 2);
+
+        c.restore();
+      }
+    }
+
+    // Technical Reticle Shockwave with Cardinal Crosshairs
+    class TechnicalReticle {
+      constructor(x, y, maxR = 180, isImplosion = false) {
+        this.x = x;
+        this.y = y;
+        this.isImplosion = isImplosion;
+        this.maxRadius = maxR;
+        this.radius = isImplosion ? maxR : 8;
+        this.alpha = 0.85;
+      }
+      update() {
+        if (this.isImplosion) {
+          this.radius -= 12;
+          this.alpha = Math.max(0, 0.85 * (this.radius / this.maxRadius));
+        } else {
+          this.radius += 9;
+          this.alpha = Math.max(0, 0.85 * (1 - this.radius / this.maxRadius));
+        }
+      }
+      draw(c) {
+        if (this.alpha <= 0 || this.radius <= 0) return;
+        c.save();
+        c.globalAlpha = this.alpha;
+        c.strokeStyle = '#eb5e28';
+        c.lineWidth = 1.2;
+
+        c.beginPath();
+        c.arc(this.x, this.y, Math.max(1, this.radius), 0, Math.PI * 2);
+        c.stroke();
+
+        const r = this.radius;
+        const tick = 6;
+        c.beginPath();
+        c.moveTo(this.x, this.y - r - tick); c.lineTo(this.x, this.y - r + tick);
+        c.moveTo(this.x, this.y + r - tick); c.lineTo(this.x, this.y + r + tick);
+        c.moveTo(this.x - r - tick, this.y); c.lineTo(this.x - r + tick, this.y);
+        c.moveTo(this.x + r - tick, this.y); c.lineTo(this.x + r + tick, this.y);
+        c.stroke();
+
+        c.restore();
+      }
+    }
+
+    function burst(x, y) {
+      shockwaves.push(new TechnicalReticle(x, y, 160));
+      for (let i = 0; i < 35; i++) {
+        particles.push(new RetroParticle(x, y, false));
+      }
+    }
+
+    function megaExplode(cardRect) {
+      const centerX = cardRect.left + cardRect.width / 2;
+      const centerY = cardRect.top + cardRect.height / 2;
+
+      shockwaves.push(new TechnicalReticle(centerX, centerY, window.innerWidth * 0.85));
+      setTimeout(() => shockwaves.push(new TechnicalReticle(centerX, centerY, window.innerWidth * 0.65)), 70);
+      setTimeout(() => shockwaves.push(new TechnicalReticle(centerX, centerY, window.innerWidth * 0.45)), 140);
+
+      for (let i = 0; i < 36; i++) {
+        const randX = cardRect.left + Math.random() * cardRect.width;
+        const randY = cardRect.top + Math.random() * cardRect.height;
+        debrisList.push(new RetroDebris(randX, randY));
+      }
+
+      for (let i = 0; i < 160; i++) {
+        const randX = cardRect.left + Math.random() * cardRect.width;
+        const randY = cardRect.top + Math.random() * cardRect.height;
+        particles.push(new RetroParticle(randX, randY, true));
+      }
+    }
+
+    function implodeCanvas(cx, cy) {
+      for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+          shockwaves.push(new TechnicalReticle(cx, cy, 320, true));
+        }, i * 150);
+      }
+
+      particles.forEach(p => {
+        const dx = cx - p.x;
+        const dy = cy - p.y;
+        p.vx = dx * 0.09;
+        p.vy = dy * 0.09;
+        p.alpha = Math.min(1, p.alpha + 0.35);
+      });
+
+      debrisList.forEach(d => {
+        const dx = cx - d.x;
+        const dy = cy - d.y;
+        d.vx = dx * 0.08;
+        d.vy = dy * 0.08;
+        d.alpha = Math.min(1, d.alpha + 0.35);
+      });
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = shockwaves.length - 1; i >= 0; i--) {
+        shockwaves[i].update();
+        shockwaves[i].draw(ctx);
+        if (shockwaves[i].alpha <= 0 || (shockwaves[i].isImplosion && shockwaves[i].radius <= 0)) {
+          shockwaves.splice(i, 1);
+        }
+      }
+      for (let i = debrisList.length - 1; i >= 0; i--) {
+        debrisList[i].update();
+        debrisList[i].draw(ctx);
+        if (debrisList[i].alpha <= 0) debrisList.splice(i, 1);
+      }
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw(ctx);
+        if (particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    /* Split-Flap Mechanical Character Reel Reveal */
+    const card = document.getElementById('card');
+    const btn = document.getElementById('coming-soon-btn');
+    const mainTitle = document.getElementById('main-title');
+    const btnLabel = document.getElementById('btn-label');
+    const rebuildBtn = document.getElementById('rebuild-btn');
+
+    let clickCount = 0;
+    let isRolling = false;
+    let isRebuilding = false;
+
+    function rollNameReveal() {
+      if (isRolling) return;
+      isRolling = true;
+
+      mainTitle.classList.add('revealed');
+      mainTitle.innerHTML = "";
+
+      const words = ["Omwardhan", "Mishra"];
+      const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+      const slotElements = [];
+
+      words.forEach((word, wordIdx) => {
+        const wordSpan = document.createElement("span");
+        wordSpan.className = "name-word";
+
+        for (let i = 0; i < word.length; i++) {
+          const charSpan = document.createElement("span");
+          charSpan.className = "char-slot";
+          charSpan.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          wordSpan.appendChild(charSpan);
+          slotElements.push({ span: charSpan, target: word[i], index: slotElements.length });
+        }
+
+        if (wordIdx === words.length - 1) {
+          const dot = document.createElement("span");
+          dot.className = "accent-dot";
+          dot.textContent = ".";
+          wordSpan.appendChild(dot);
+        }
+
+        mainTitle.appendChild(wordSpan);
+
+        if (wordIdx < words.length - 1) {
+          const space = document.createTextNode(" ");
+          mainTitle.appendChild(space);
+        }
+      });
+
+      // Staggered mechanical roll lock
+      slotElements.forEach((item, i) => {
+        let rolls = 0;
+        const maxRolls = 6 + i * 2;
+        const interval = setInterval(() => {
+          rolls++;
+          item.span.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+          if (rolls >= maxRolls) {
+            clearInterval(interval);
+            item.span.textContent = item.target;
+            if (i === slotElements.length - 1) {
+              isRolling = false;
+              triggerHaptic(15);
+            }
+          }
+        }, 35);
+      });
+
+      btnLabel.textContent = "DO NOT PRESS";
+    }
+
+    /* Subtext Typing Animation with Braille Loader */
+    const subText = document.getElementById('sub-text');
+    const brailleFrames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+    const finalText = "Portfolio website is in the making.";
+    let brailleInterval = null;
+    let typewriterInterval = null;
+
+    function startTypewriter() {
+      if (brailleInterval) clearInterval(brailleInterval);
+      if (typewriterInterval) clearInterval(typewriterInterval);
+
+      let brailleIndex = 0;
+      subText.textContent = brailleFrames[0];
+
+      brailleInterval = setInterval(() => {
+        subText.textContent = brailleFrames[brailleIndex % brailleFrames.length];
+        brailleIndex++;
+      }, 45);
+
+      setTimeout(() => {
+        clearInterval(brailleInterval);
+        subText.textContent = "";
+
+        let charIndex = 0;
+        typewriterInterval = setInterval(() => {
+          if (charIndex < finalText.length) {
+            subText.textContent += finalText[charIndex];
+            charIndex++;
+          } else {
+            clearInterval(typewriterInterval);
+          }
+        }, 45);
+      }, 650);
+    }
+
+    // Initial page load typewriter
+    startTypewriter();
+
+    /* Mobile Haptic Feedback (Vibration API) */
+    function triggerHaptic(pattern = [18, 30, 15]) {
+      try {
+        if ('vibrate' in navigator && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    }
+
+    /* Button Click Handling: 1st Click = Reveal Name, 2nd Click = EXPLODE */
+    btn.addEventListener('click', (e) => {
+      clickCount++;
+
+      const rect = btn.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const x = e.clientX || rect.left + rect.width / 2;
+      const y = e.clientY || rect.top + rect.height / 2;
+
+      if (clickCount === 1) {
+        // First Press: Tactile Thock, Spark Burst, and Name Reveal
+        triggerHaptic([18, 25, 12]);
+        audio.playThock();
+        burst(x, y);
+
+        card.classList.add('bounce', 'scanning');
+        btn.classList.add('pressed');
+
+        setTimeout(() => {
+          card.classList.remove('bounce');
+          btn.classList.remove('pressed');
+        }, 150);
+
+        setTimeout(() => {
+          card.classList.remove('scanning');
+        }, 650);
+
+        rollNameReveal();
+      } else if (clickCount >= 2) {
+        // Second Press: SITE DETONATES!
+        triggerHaptic([60, 80, 50, 100, 220]);
+        audio.playExplosion();
+        megaExplode(cardRect);
+
+        document.body.classList.add('screen-quake');
+        card.classList.add('detonated');
+
+        setTimeout(() => {
+          document.body.classList.remove('screen-quake');
+        }, 500);
+
+        // Show Reassemble chip
+        setTimeout(() => {
+          rebuildBtn.classList.add('visible');
+        }, 1100);
+      }
+    });
+
+    /* Rebuild Card After Detonation (with Loading/Assembly Sequence) */
+    rebuildBtn.addEventListener('click', () => {
+      if (isRebuilding) return;
+      isRebuilding = true;
+
+      rebuildBtn.classList.add('loading');
+      triggerHaptic([20, 40, 15]);
+      audio.playReassemble();
+
+      const centerX = window.innerWidth / 2;
+      const centerY = window.innerHeight / 2;
+
+      // Inward magnetic implosion on canvas
+      implodeCanvas(centerX, centerY);
+
+      // Multi-stage retro-tech status assembly sequence
+      const steps = [
+        { text: "[ ⠋ REASSEMBLING // 24% ]", delay: 0 },
+        { text: "[ ⠙ CALIBRATING // 62% ]", delay: 280 },
+        { text: "[ ⠹ SYNCHRONIZING // 91% ]", delay: 560 },
+        { text: "[ ⠸ SYSTEM READY ]", delay: 840 },
+      ];
+
+      steps.forEach(({ text, delay }) => {
+        setTimeout(() => {
+          rebuildBtn.textContent = text;
+          triggerHaptic(10);
+        }, delay);
+      });
+
+      setTimeout(() => {
+        rebuildBtn.classList.remove('visible', 'loading');
+        card.classList.remove('detonated');
+        card.classList.add('reassembling', 'scanning');
+
+        audio.playThock();
+        triggerHaptic([25, 40, 15]);
+        burst(centerX, centerY);
+
+        clickCount = 0;
+        isRolling = false;
+        mainTitle.classList.remove('revealed');
+        mainTitle.innerHTML = 'Hello<span class="accent-dot">.</span>';
+        btnLabel.textContent = "Coming Soon";
+
+        startTypewriter();
+
+        setTimeout(() => {
+          card.classList.remove('reassembling', 'scanning');
+          rebuildBtn.textContent = "[ REASSEMBLE ]";
+          isRebuilding = false;
+        }, 1000);
+      }, 1150);
+    });
+  </script>
+</body>
+</html>

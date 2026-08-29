@@ -1,0 +1,238 @@
+import React from 'react';
+import { Film, Tv, Sparkles, Star } from 'lucide-react';
+import type { RecommendedItem } from '../types/movie';
+
+interface RecommendationCardProps {
+  item: RecommendedItem;
+  onClick: () => void;
+}
+
+export const RecommendationCard: React.FC<RecommendationCardProps> = ({ item, onClick }) => {
+  return (
+    <div
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      className="tactile-panel recommendation-card-link rec-card-container"
+      style={{
+        backgroundColor: 'var(--surface)',
+        border: '1px solid var(--border-soft)',
+        position: 'relative',
+        color: 'inherit',
+        outline: 'none',
+        overflow: 'hidden',
+        cursor: 'pointer',
+        textAlign: 'left'
+      }}
+    >
+      {/* Background Backdrop Layer */}
+      {item.backdropUrl && (
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          opacity: 0.25,
+          backgroundImage: `url(${item.backdropUrl})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          filter: 'blur(20px) saturate(1.2)',
+          transform: 'scale(1.1)',
+          maskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%)'
+        }} />
+      )}
+
+      {/* Card Content Container */}
+      <div className="rec-card-content" style={{
+        position: 'relative',
+        zIndex: 1
+      }}>
+        {/* Top Genre & Type Tag */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', minWidth: 0 }}>
+          <div style={{
+            fontFamily: 'var(--font-mono)',
+            fontSize: '10.5px',
+            fontWeight: 700,
+            letterSpacing: '0.07em',
+            color: 'var(--ink)',
+            textTransform: 'uppercase',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            minWidth: 0,
+            opacity: 0.8
+          }}>
+            <span style={{ 
+              display: 'inline-block',
+              width: '10px',
+              height: '1px',
+              backgroundColor: 'var(--accent)',
+              flexShrink: 0
+            }}></span>
+            <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+              {item.genre}
+            </span>
+          </div>
+          <div className="tactile-chip" style={{ fontSize: '10px', flexShrink: 0, padding: '3px 7px', display: 'flex', alignItems: 'center', gap: '3px' }}>
+            {item.type === 'Show' ? <Tv size={11} style={{ color: 'var(--accent)' }} /> : <Film size={11} style={{ color: 'var(--accent)' }} />}
+            <span>{item.type.toUpperCase()}</span>
+          </div>
+        </div>
+
+        {/* Movie Poster */}
+        {item.posterUrl ? (
+          <div style={{
+            width: '100%',
+            aspectRatio: '2/3',
+            borderRadius: '8px',
+            overflow: 'hidden',
+            position: 'relative'
+          }}>
+            <img 
+              src={item.posterUrl} 
+              alt={`Poster for ${item.title}`}
+              loading="lazy"
+              decoding="async"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+            {/* Inset Shadow Overlay */}
+            <div style={{
+              position: 'absolute',
+              inset: 0,
+              borderRadius: '8px',
+              boxShadow: 'inset 0 10px 20px rgba(0, 0, 0, 0.85), inset 0 3px 8px rgba(0, 0, 0, 0.95), inset 0 0 0 1px rgba(0, 0, 0, 0.8)',
+              pointerEvents: 'none'
+            }} />
+          </div>
+        ) : (
+          <div 
+            className="tactile-recessed"
+            style={{
+              width: '100%',
+              aspectRatio: '2/3',
+              borderRadius: '8px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: 'var(--muted)',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '12px',
+              letterSpacing: '0.05em'
+            }}>
+            NO POSTER
+          </div>
+        )}
+
+        {/* Title & Metadata */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }}>
+          <h3 style={{
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(18px, 3.8vw, 22px)',
+            fontWeight: 800,
+            color: 'var(--ink)',
+            letterSpacing: '-0.02em',
+            lineHeight: 1.15,
+            margin: 0,
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden'
+          }}>
+            {item.title}
+          </h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', alignItems: 'flex-end', flexShrink: 0, marginTop: '2px' }}>
+            {item.rating !== undefined && (
+              <span 
+                className="tactile-recessed"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '11px',
+                  color: '#fbbf24',
+                  padding: '2px 6px',
+                  borderRadius: '5px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '3px',
+                  boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(0, 0, 0, 0.8)'
+                }}>
+                <Star size={10} fill="currentColor" /> {item.rating}
+              </span>
+            )}
+            {item.year && (
+              <span 
+                className="tactile-recessed"
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '11px',
+                  color: 'rgba(255, 255, 255, 0.85)',
+                  padding: '2px 6px',
+                  borderRadius: '5px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: 'inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(0, 0, 0, 0.8)'
+                }}>
+                {item.year}
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* AI Recommendation Reason */}
+        <div className="tactile-recessed" style={{
+          padding: '10px 12px',
+          borderLeft: '2.5px solid var(--accent)',
+          backgroundColor: 'rgba(0, 0, 0, 0.3)',
+          borderRadius: '0 6px 6px 0'
+        }}>
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '5px',
+            marginBottom: '4px',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '10px',
+            fontWeight: 700,
+            letterSpacing: '0.05em',
+            color: 'var(--accent)',
+            textTransform: 'uppercase'
+          }}>
+            <Sparkles size={10} />
+            <span>Why For You</span>
+          </div>
+          <p style={{
+            fontSize: '12.5px',
+            lineHeight: '1.45',
+            color: 'var(--ink)',
+            fontStyle: 'italic',
+            opacity: 0.9,
+            margin: 0
+          }}>
+            {item.whyForYou}
+          </p>
+        </div>
+
+        {/* Synopsis */}
+        <p style={{
+          fontSize: '13px',
+          lineHeight: '1.45',
+          color: 'var(--body)',
+          margin: 0,
+          display: '-webkit-box',
+          WebkitLineClamp: 3,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden'
+        }}>
+          {item.synopsis}
+        </p>
+      </div>
+    </div>
+  );
+};

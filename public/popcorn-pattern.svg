@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none" stroke="#fffcf2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- Popcorn Tub Master -->
+    <g id="popcorn-tub">
+      <!-- Fluffy Popcorn Overflow -->
+      <path d="M 12 28 C 8 18 16 12 24 15 C 29 6 42 7 46 15 C 52 10 62 14 60 24 C 66 28 62 36 56 36 L 12 36 C 6 36 4 28 12 28 Z" />
+      <path d="M 22 22 Q 26 28 32 24 M 38 18 Q 42 26 50 22" />
+      <!-- Tub Bucket -->
+      <path d="M 10 36 L 18 85 C 19 88 21 90 24 90 L 48 90 C 51 90 53 88 54 85 L 62 36 Z" />
+      <!-- Stripes -->
+      <path d="M 23 36 L 27 90 M 36 36 L 36 90 M 49 36 L 45 90" />
+    </g>
+
+    <!-- Clapperboard Master -->
+    <g id="clapperboard">
+      <!-- Top Arm -->
+      <rect x="0" y="0" width="56" height="13" rx="2" />
+      <path d="M 13 0 L 7 13 M 26 0 L 20 13 M 39 0 L 33 13 M 52 0 L 46 13" />
+      <!-- Base Board -->
+      <rect x="0" y="17" width="56" height="38" rx="3" />
+      <!-- Slate Details -->
+      <path d="M 8 28 L 48 28 M 8 38 L 32 38 M 8 46 L 22 46" />
+    </g>
+
+    <!-- Vintage Cinema Ticket Stub -->
+    <g id="ticket">
+      <path d="M 0 6 C 0 3 3 0 6 0 L 44 0 C 47 0 50 3 50 6 L 50 12 C 46 12 43 15 43 18 C 43 21 46 24 50 24 L 50 30 C 50 33 47 36 44 36 L 6 36 C 3 36 0 33 0 30 L 0 24 C 4 24 7 21 7 18 C 7 15 4 12 0 12 Z" />
+      <line x1="16" y1="4" x2="16" y2="32" stroke-dasharray="2 3" />
+      <!-- Mini Star on Ticket -->
+      <path d="M 33 14 L 34.5 17.5 L 38 18 L 35.5 20.5 L 36 24 L 33 22 L 30 24 L 30.5 20.5 L 28 18 L 31.5 17.5 Z" stroke-width="1" />
+    </g>
+
+    <!-- Popcorn Kernel Types -->
+    <g id="kernel-a">
+      <path d="M 12 6 C 9 2 3 3 2 7 C -2 7 -4 12 -1 16 C -4 20 -1 24 4 24 C 9 25 12 22 13 19 C 17 19 19 13 15 9 C 16 7 14 5 12 6 Z" />
+    </g>
+    <g id="kernel-b">
+      <path d="M 8 4 C 6 1 2 2 1 5 C -2 5 -3 9 -1 12 C -3 15 -1 18 3 18 C 7 19 9 17 10 14 C 13 14 14 10 11 7 C 12 5 10 4 8 4 Z" />
+    </g>
+
+    <!-- Sparkle Stars -->
+    <g id="sparkle">
+      <path d="M 8 0 Q 8 8 16 8 Q 8 8 8 16 Q 8 8 0 8 Q 8 8 8 0 Z" />
+    </g>
+  </defs>
+
+  <!-- ================= SCATTERED LAYER (800x800) ================= -->
+
+  <!-- POPCORN TUBS (Varied Angles & Scales) -->
+  <use href="#popcorn-tub" transform="translate(100, 80) rotate(-16) scale(1.05)" />
+  <use href="#popcorn-tub" transform="translate(630, 160) rotate(35) scale(0.88)" />
+  <use href="#popcorn-tub" transform="translate(320, 420) rotate(-32) scale(1.12)" />
+  <use href="#popcorn-tub" transform="translate(710, 630) rotate(18) scale(0.92)" />
+  <use href="#popcorn-tub" transform="translate(110, 660) rotate(-42) scale(0.85)" />
+
+  <!-- CLAPPERBOARDS (Varied Angles & Positions) -->
+  <use href="#clapperboard" transform="translate(420, 90) rotate(26) scale(1.0)" />
+  <use href="#clapperboard" transform="translate(160, 320) rotate(-38) scale(0.92)" />
+  <use href="#clapperboard" transform="translate(680, 390) rotate(-58) scale(1.05)" />
+  <use href="#clapperboard" transform="translate(460, 670) rotate(44) scale(0.85)" />
+  <use href="#clapperboard" transform="translate(750, 60) rotate(-14) scale(0.9)" />
+
+  <!-- CINEMA TICKET STUBS (Extra Texture Variety) -->
+  <use href="#ticket" transform="translate(260, 210) rotate(48) scale(0.95)" />
+  <use href="#ticket" transform="translate(510, 370) rotate(-24) scale(0.9)" />
+  <use href="#ticket" transform="translate(240, 560) rotate(16) scale(1.0)" />
+  <use href="#ticket" transform="translate(60, 480) rotate(-65) scale(0.85)" />
+
+  <!-- FLOATING POPCORN KERNELS (Organic Clusters & Solos) -->
+  <use href="#kernel-a" transform="translate(50, 40) rotate(15)" />
+  <use href="#kernel-b" transform="translate(220, 60) rotate(-40)" />
+  <use href="#kernel-a" transform="translate(290, 120) rotate(60)" />
+  <use href="#kernel-b" transform="translate(560, 70) rotate(110)" />
+  <use href="#kernel-a" transform="translate(750, 220) rotate(-25)" />
+  <use href="#kernel-b" transform="translate(480, 230) rotate(45)" />
+  <use href="#kernel-a" transform="translate(370, 270) rotate(-70)" />
+  
+  <use href="#kernel-b" transform="translate(70, 230) rotate(30)" />
+  <use href="#kernel-a" transform="translate(60, 370) rotate(-15)" />
+  <use href="#kernel-b" transform="translate(140, 460) rotate(85)" />
+  <use href="#kernel-a" transform="translate(290, 360) rotate(-50)" />
+  <use href="#kernel-b" transform="translate(430, 490) rotate(135)" />
+  <use href="#kernel-a" transform="translate(570, 510) rotate(-10)" />
+  <use href="#kernel-b" transform="translate(760, 490) rotate(70)" />
+
+  <use href="#kernel-a" transform="translate(30, 600) rotate(40)" />
+  <use href="#kernel-b" transform="translate(210, 740) rotate(-30)" />
+  <use href="#kernel-a" transform="translate(360, 730) rotate(95)" />
+  <use href="#kernel-b" transform="translate(440, 590) rotate(-60)" />
+  <use href="#kernel-a" transform="translate(610, 720) rotate(20)" />
+  <use href="#kernel-b" transform="translate(770, 710) rotate(-80)" />
+  <use href="#kernel-a" transform="translate(530, 790) rotate(15)" />
+
+  <!-- SPARKLE STARS & ACCENTS -->
+  <use href="#sparkle" transform="translate(180, 150) scale(0.8)" />
+  <use href="#sparkle" transform="translate(370, 50) scale(0.6)" />
+  <use href="#sparkle" transform="translate(520, 160) scale(0.9)" />
+  <use href="#sparkle" transform="translate(710, 290) scale(0.7)" />
+  <use href="#sparkle" transform="translate(90, 430) scale(0.75)" />
+  <use href="#sparkle" transform="translate(230, 460) scale(0.6)" />
+  <use href="#sparkle" transform="translate(460, 310) scale(0.85)" />
+  <use href="#sparkle" transform="translate(610, 340) scale(0.65)" />
+  <use href="#sparkle" transform="translate(380, 570) scale(0.9)" />
+  <use href="#sparkle" transform="translate(530, 590) scale(0.7)" />
+  <use href="#sparkle" transform="translate(160, 610) scale(0.8)" />
+  <use href="#sparkle" transform="translate(670, 540) scale(0.75)" />
+  <use href="#sparkle" transform="translate(290, 680) scale(0.65)" />
+  <use href="#sparkle" transform="translate(700, 760) scale(0.85)" />
+
+  <!-- MICRO STARDUST DOTS -->
+  <circle cx="140" cy="220" r="1.5" fill="#fffcf2" stroke="none" />
+  <circle cx="340" cy="180" r="1.2" fill="#fffcf2" stroke="none" />
+  <circle cx="460" cy="40" r="1.5" fill="#fffcf2" stroke="none" />
+  <circle cx="610" cy="260" r="1.3" fill="#fffcf2" stroke="none" />
+  <circle cx="770" cy="150" r="1.5" fill="#fffcf2" stroke="none" />
+  <circle cx="180" cy="510" r="1.4" fill="#fffcf2" stroke="none" />
+  <circle cx="320" cy="620" r="1.2" fill="#fffcf2" stroke="none" />
+  <circle cx="490" cy="470" r="1.5" fill="#fffcf2" stroke="none" />
+  <circle cx="640" cy="450" r="1.2" fill="#fffcf2" stroke="none" />
+  <circle cx="720" cy="600" r="1.4" fill="#fffcf2" stroke="none" />
+  <circle cx="80" cy="740" r="1.2" fill="#fffcf2" stroke="none" />
+  <circle cx="560" cy="670" r="1.5" fill="#fffcf2" stroke="none" />
+  <circle cx="420" cy="780" r="1.3" fill="#fffcf2" stroke="none" />
+</svg>

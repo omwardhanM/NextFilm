@@ -1,0 +1,33 @@
+{
+  "name": "next-film",
+  "version": "1.0.0",
+  "description": "Cinematic recommendation platform powered by Gemini AI and TMDB",
+  "license": "AGPL-3.0-or-later",
+  "author": "Omwardhan Mishra",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "wrangler pages dev dist",
+    "build:worker": "npx esbuild worker/index.ts --bundle --outfile=dist/_worker.js --format=esm",
+    "build": "tsc -b && vite build && npm run build:worker",
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^1.33.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260820.1",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.4",
+    "oxlint": "^1.75.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.2.0",
+    "wrangler": "^4.125.0"
+  }
+}
