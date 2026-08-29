@@ -1,6 +1,8 @@
 # Next Film
 
 > **AI Powered Movies & TV Shows Recommendations**
+>
+> 🌐 **Live Demo**: [nextfilm.pages.dev](https://nextfilm.pages.dev)
 
 Next Film is a cinematic curation platform that uses Gemini AI and The Movie Database (TMDB) to deliver tailored movie and television recommendations based on your tastes, current mood, watch history, and aesthetic preferences.
 

@@ -2,6 +2,7 @@
   "name": "next-film",
   "version": "1.0.0",
   "description": "Cinematic recommendation platform powered by Gemini AI and TMDB",
+  "homepage": "https://nextfilm.pages.dev",
   "license": "AGPL-3.0-or-later",
   "author": "Omwardhan Mishra",
   "type": "module",
