@@ -10,4 +10,14 @@ export interface RecommendedItem {
   rating?: number;
   backdropUrl?: string;
   imdbUrl?: string;
+  tmdbUrl?: string;
+  genres?: string[];
+  tagline?: string;
+  runtimeMinutes?: number;
+  seasons?: number;
+  episodes?: number;
+  showStatus?: string;
+  creditsLabel?: string;
+  contentRating?: string;
+  trailerUrl?: string;
 }
