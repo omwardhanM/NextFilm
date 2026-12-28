@@ -6,29 +6,37 @@
   "license": "AGPL-3.0-or-later",
   "author": "Omwardhan Mishra",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "dev:worker": "wrangler pages dev dist",
-    "build:worker": "npx esbuild worker/index.ts --bundle --outfile=dist/_worker.js --format=esm",
+    "build:worker": "esbuild worker/index.ts --bundle --platform=neutral --target=es2023 --outfile=dist/_worker.js --format=esm",
     "build": "tsc -b && vite build && npm run build:worker",
     "deploy": "npm run build && wrangler pages deploy dist",
     "lint": "oxlint",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm run build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "lucide-react": "^1.33.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20260820.1",
-    "@types/node": "^24.13.3",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.4",
-    "oxlint": "^1.75.0",
-    "typescript": "~6.0.2",
-    "vite": "^8.2.0",
-    "wrangler": "^4.125.0"
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "esbuild": "^0.28.2",
+    "oxlint": "^1.100.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }
