@@ -192,9 +192,6 @@ export function App() {
 
   return (
     <>
-      {/* Laser Scanline when Generating */}
-      <div className={`scanline ${isLoading ? 'scanning' : ''}`} aria-hidden="true" />
-
       <main className="app-container" style={{ maxWidth: '1200px', margin: '0 auto', padding: '8vh 20px 60px' }}>
         {/* Hero Section */}
         <section className="hero-section">
@@ -551,7 +548,7 @@ export function App() {
                 className="footer-link"
                 title="The Movie Database (TMDB)"
               >
-                This product uses the TMDB API but is not endorsed or certified by TMDB.
+                TMDB API is used
               </a>
 
               <a
