@@ -1,10 +1,6 @@
 {
-  "name": "next-film-api",
+  "name": "nextfilm",
   "compatibility_date": "2026-12-17",
   "compatibility_flags": ["nodejs_compat"],
-  "pages_build_output_dir": "./dist",
-  "observability": {
-    "enabled": true,
-    "head_sampling_rate": 1
-  }
+  "pages_build_output_dir": "./dist"
 }
